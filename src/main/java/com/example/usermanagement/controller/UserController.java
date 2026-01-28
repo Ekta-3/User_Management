@@ -13,6 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import jakarta.validation.Valid;
 import java.util.List;
 
 @RestController
@@ -32,7 +33,7 @@ public class UserController {
             @ApiResponse(responseCode = "400", description = "Invalid input data")
     })
     @PostMapping
-    public ResponseEntity<User> createUser(@RequestBody User user){
+    public ResponseEntity<User> createUser(@Valid @RequestBody User user){
         User u1 = userService.createUser(user);
         return new ResponseEntity<>(u1, HttpStatus.CREATED);
     }
@@ -72,7 +73,7 @@ public class UserController {
     public ResponseEntity<User> updateUser(
             @Parameter(description = "User ID", required = true, example = "1")
             @PathVariable Long id,
-            @RequestBody User user){
+            @Valid @RequestBody User user){
         User updatedUser = userService.updateUser(id, user);
         return new ResponseEntity<>(updatedUser, HttpStatus.OK);
     }
